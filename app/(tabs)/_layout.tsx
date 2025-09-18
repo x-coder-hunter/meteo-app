@@ -1,45 +1,23 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import Picture from "@/components/builders/Picture";
+import { useTheme } from "@/utils/theme/useTheme";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+export default function BottomTabs() {
+    const { theme, colors } = useTheme();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+    return (
+        <Tabs screenOptions={{ tabBarStyle: { backgroundColor: theme === "dark" ? colors.background : colors.background, elevation: 0, height: 65, shadowColor: "transparent", borderWidth: 0, borderColor: "transparent", paddingTop: 10 }, headerShown: false }}>
+            <Tabs.Screen name="index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: ({ focused }) => <Picture image={focused ? require("../../assets/images/png/bottomTab/homea.png") : require("../../assets/images/png/bottomTab/home.png")} size={40} tintColor={focused ? colors.active : colors.text} /> }} />
+            <Tabs.Screen name="search/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: ({ focused }) => <Picture image={focused ? require("../../assets/images/png/bottomTab/searcha.png") : require("../../assets/images/png/bottomTab/search.png")} size={40} tintColor={focused ? colors.active : colors.text} /> }} />
+            <Tabs.Screen name="agros/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: ({ focused }) => <Picture image={focused ? require("../../assets/images/png/bottomTab/lista.png") : require("../../assets/images/png/bottomTab/list.png")} size={35} tintColor={focused ? colors.active : colors.text} /> }} />
+            <Tabs.Screen name="report/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: ({ focused }) => <Picture image={focused ? require("../../assets/images/png/bottomTab/alerta.png") : require("../../assets/images/png/bottomTab/alert.png")} size={35} tintColor={focused ? colors.active : colors.text} /> }} />
+            <Tabs.Screen name="settings/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: ({ focused }) => <Picture image={focused ? require("../../assets/images/png/bottomTab/settinga.png") : require("../../assets/images/png/bottomTab/setting.png")} size={35} tintColor={focused ? colors.active : colors.text} /> }} />
 
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+            {/* <Tabs.Screen name="index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: () => <Octicons name="home" size={30} color="white" /> }} />
+            <Tabs.Screen name="search/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: () => <Feather name="search" size={30} color="white" /> }} />
+            <Tabs.Screen name="agros/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: () => <BsLightbulb /> }} />
+            <Tabs.Screen name="report/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: () => <Entypo name="notification" size={30} color="white" /> }} />
+            <Tabs.Screen name="settings/index" options={{ headerShown: false, tabBarShowLabel: false, tabBarIcon: () => <AntDesign name="setting" size={30} color="white" /> }} /> */}
+        </Tabs>
+    );
 }

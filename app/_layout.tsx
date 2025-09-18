@@ -1,29 +1,29 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { FONTS } from "@/assets/fonts";
+import Container from "@/components/builders/Container";
+import Texte from "@/components/builders/Texte";
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+  const [fontsLoaded] = useFonts(FONTS);
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
+  if (!fontsLoaded) {
+    return <Container theme alignHorizontal="center" alignVertical="center"><Texte>Chargement...</Texte></Container>;
   }
 
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
+    <Container flexGrow={1} theme>
+      <Stack screenOptions={{ headerShown: false, animation: "ios_from_right" }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/all-reports" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/auths/login" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/auths/register" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/auths/forgot" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/auths/otp" options={{ headerShown: false, }} />
+        <Stack.Screen name="screens/auths/reset-password" options={{ headerShown: false, }} />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </Container>
   );
 }
